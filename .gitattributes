@@ -12,6 +12,7 @@
 *.cs filter=lfs diff=lfs merge=lfs -text
 /.github/CODEOWNERS filter=lfs diff=lfs merge=lfs -text
 *.xml filter=lfs diff=lfs merge=lfs -text
+*.git filter=lfs diff=lfs merge=lfs -text
 *.gitmodules !text !filter !merge !diff
 *.gitignore !text !filter !merge !diff
 *.git !text !filter !merge !diff
