@@ -4,9 +4,19 @@
 // </copyright>
 // =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-namespace T3G.common.components.entities;
+using Godot;
+using T3G.Common.Components.Resources;
 
-public class Enemy
+namespace T3G.Common.Components.Entities;
+
+/// <summary>
+/// Class for enemy characters, containing data about it.
+/// </summary>
+[GlobalClass, Icon("res://addons/at-icons/node3d/armor_helmet.svg"), Tool]
+public partial class Enemy : Entity
 {
-    
+    /// <summary>
+    /// Gets data about enemy.
+    /// </summary>
+    [Export] public EnemyResource? EnemyResource { get; private set; }
 }
