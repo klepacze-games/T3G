@@ -18,6 +18,10 @@ config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
 project/assembly_name="T3G"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/at-icons/plugin.cfg")
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
