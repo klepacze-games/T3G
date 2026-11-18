@@ -10,7 +10,12 @@
     "documentationRules": {
       "companyName": "Klepacze Games",
       "copyrightText": "Copyright (c) {companyName}. All rights reserved.",
-      "headerDecoration": "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="
+      "headerDecoration": "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=","xmlHeader": true,
+      "documentInterfaces": true,
+      "documentExposedElements": true,
+      "documentInternalElements": false,
+      "documentPrivateElements": false,
+      "documentPrivateFields": false
     }
   }
 }
