@@ -11,9 +11,11 @@ using T3G.Common.Components.Bases;
 namespace T3G.Common.Components.Entities;
 
 /// <summary>
-/// It's base of any other components in game. Contains shared functions and behaviousr of every one component.
-/// </summary>w
-public partial class Entity : Node3D
+/// It's base abstract class of any other Entity in game like Building, Hero or Enemy.
+/// Contains shared functions and behaviors of every one component.
+/// </summary>
+[GlobalClass, Icon("res://addons/at-icons/node3d/at.svg"), Tool]
+public abstract partial class Entity : Node3D
 {
     private Node3D? Parent { get; set; }
 
@@ -22,14 +24,15 @@ public partial class Entity : Node3D
     {
         Parent = GetParentOrNull<Node3D>();
 
+        // Recursively adding parent to all components of this node.
         foreach (BaseComponent component in GetChildren().OfType<BaseComponent>())
             AddParent(component);
     }
 
     /// <summary>
-    /// Help method for recursively adding parent to components
+    /// Help method for recursively adding parent to components.
     /// </summary>
-    /// <param name="component"></param>
+    /// <param name="component">Component to add parent.</param>
     private void AddParent(BaseComponent component)
     {
         if (!component.GetChildren().OfType<BaseComponent>().Any())

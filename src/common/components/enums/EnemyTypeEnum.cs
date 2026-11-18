@@ -4,9 +4,27 @@
 // </copyright>
 // =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
-namespace T3G.common.components.enums;
+using System;
 
+namespace T3G.Common.Components.Enums;
+
+/// <summary>
+/// Enemy Types options.
+/// </summary>
 public enum EnemyTypeEnum
 {
-    
+    /// <summary>
+    /// Normal and common enemies, commonly spawned at game.
+    /// </summary>
+    Normal = 1,
+
+    /// <summary>
+    /// Elite entities spawning, rarely at Normal Nodes, and commonly on Elite Nodes.
+    /// </summary>
+    Elite = 2,
+
+    /// <summary>
+    /// Entities spawning as a Bosses.
+    /// </summary>
+    Boss = 3,
 }
