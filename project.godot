@@ -20,7 +20,7 @@ project/assembly_name="T3G"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/at-icons/plugin.cfg")
+enabled=PackedStringArray("res://addons/at-icons/plugin.cfg", "res://addons/godot_git/plugin.cfg")
 
 [rendering]
 
