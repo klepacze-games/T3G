@@ -5,6 +5,9 @@ root = true
 # General
 # ============================================================
 
+
+
+
 [*]
 charset = utf-8
 end_of_line = lf
@@ -380,8 +383,6 @@ resharper_use_indent_from_vs = false
 
 [*.gd]
 indent_style = tab
-indent_size = 4
-tab_width = 4
 
 
 # ============================================================
@@ -389,7 +390,6 @@ tab_width = 4
 # ============================================================
 
 [*.{json,jsonc}]
-indent_style = space
 indent_size = 2
 tab_width = 2
 
@@ -399,12 +399,6 @@ tab_width = 2
 # ============================================================
 
 [*.yml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-[*.yaml]
-indent_style = space
 indent_size = 2
 tab_width = 2
 dotnet_style_parentheses_in_arithmetic_binary_operators = never_if_unnecessary:none
@@ -528,38 +522,14 @@ resharper_formatter_tags_enabled = true
 # Do not let Rider silently override .editorconfig indentation.
 resharper_use_indent_from_vs = false
 
+[**/addons/**/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
 
-# ============================================================
-# GDScript
-# ============================================================
+[**/resources**/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
 
-[*.gd]
-indent_style = tab
-indent_size = 4
-tab_width = 4
-
-
-# ============================================================
-# JSON / JSONC
-# ============================================================
-
-[*.{json,jsonc}]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-
-# ============================================================
-# YAML
-# ============================================================
-
-[*.yml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-[*.yaml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
+[**/tests/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
