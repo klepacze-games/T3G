@@ -1,10 +1,12 @@
-﻿// Copyright (c) 2026 Mike Schulze
-// MIT License - See LICENSE file in the repository root for full license text
-
+// =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+// <copyright file="GdUnit4TestRunnerScene.cs" company="Klepacze Games">
+// Copyright (c) Klepacze Games. All rights reserved.
+// </copyright>
+// =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // ReSharper disable once CheckNamespace
 namespace GdUnit4.TestRunner;
 
-using Core.Runners;
+using GdUnit4.Core.Runners;
 
 using Godot;
 
