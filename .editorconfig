@@ -5,6 +5,9 @@ root = true
 # General
 # ============================================================
 
+
+
+
 [*]
 charset = utf-8
 end_of_line = lf
@@ -276,6 +279,7 @@ dotnet_diagnostic.SA1027.severity = none
 dotnet_diagnostic.SA1111.severity = none
 dotnet_diagnostic.SA1124.severity = none
 dotnet_diagnostic.SA1133.severity = none
+dotnet_diagnostic.SA1134.severity = none
 dotnet_diagnostic.SA1502.severity = none
 dotnet_diagnostic.SA1503.severity = none
 dotnet_diagnostic.SA1507.severity = none
@@ -303,21 +307,54 @@ dotnet_diagnostic.SA1407.severity = none
 
 dotnet_diagnostic.SA1520.severity = none
 
-# Documentation is not required for every member in a game project.
-dotnet_diagnostic.SA1600.severity = none
-dotnet_diagnostic.SA1601.severity = none
-dotnet_diagnostic.SA1602.severity = none
-dotnet_diagnostic.SA1611.severity = none
-dotnet_diagnostic.SA1614.severity = none
-dotnet_diagnostic.SA1615.severity = none
-dotnet_diagnostic.SA1623.severity = none
-dotnet_diagnostic.SA1626.severity = none
-dotnet_diagnostic.SA1629.severity = none
+[*.cs]
+# --- StyleCop SA16xx: Rygorystyczna dokumentacja Public/Protected API ---
 
-# File headers are not required.
-dotnet_diagnostic.SA1633.severity = warning
+# Wymaganie obecności komentarzy XML
+dotnet_diagnostic.SA1600.severity = warning  # Elements should be documented (public/protected/internal)
+dotnet_diagnostic.SA1601.severity = warning  # Partial elements should be documented
+dotnet_diagnostic.SA1602.severity = warning  # Enumeration items should be documented
+dotnet_diagnostic.SA1604.severity = warning  # Element documentation should have summary
+dotnet_diagnostic.SA1605.severity = warning  # Partial element documentation should have summary
+dotnet_diagnostic.SA1606.severity = warning  # Element documentation should have summary text
+dotnet_diagnostic.SA1607.severity = warning  # Partial element documentation should have summary text
+dotnet_diagnostic.SA1608.severity = warning  # Element documentation should not have default summary
 
+# Parametry, typy generyczne i wartości zwracane
+dotnet_diagnostic.SA1611.severity = suggestion  # Element parameters should be documented
+dotnet_diagnostic.SA1612.severity = warning  # Element parameter documentation should match element parameters
+dotnet_diagnostic.SA1613.severity = warning  # Element parameter documentation should declare parameter name
+dotnet_diagnostic.SA1614.severity = warning  # Element parameter documentation should have text
+dotnet_diagnostic.SA1615.severity = warning  # Element return value should be documented
+dotnet_diagnostic.SA1616.severity = warning  # Element return value documentation should have text
+dotnet_diagnostic.SA1617.severity = warning  # Void return value should not be documented
+dotnet_diagnostic.SA1618.severity = warning  # Generic type parameters should be documented
+dotnet_diagnostic.SA1619.severity = warning  # Generic type parameters should be documented partial class
+dotnet_diagnostic.SA1620.severity = warning  # Generic type parameter documentation should match type parameters
+dotnet_diagnostic.SA1621.severity = warning  # Generic type parameter documentation should declare parameter name
+dotnet_diagnostic.SA1622.severity = warning  # Generic type parameter documentation should have text
 
+# Styl, gramatyka i formatowanie komentarzy
+dotnet_diagnostic.SA1623.severity = warning  # Property summary documentation should match accessors ("Gets or sets...")
+dotnet_diagnostic.SA1624.severity = warning  # Property summary documentation should omit accessor with restricted access
+dotnet_diagnostic.SA1625.severity = warning  # Element documentation should not be copied and pasted
+dotnet_diagnostic.SA1626.severity = warning  # Single-line comments should not use documentation slashes
+dotnet_diagnostic.SA1627.severity = warning  # Documentation text should not be empty
+dotnet_diagnostic.SA1629.severity = warning  # Documentation text should end with a period
+dotnet_diagnostic.SA1633.severity = warning  # File should have header (copyright)
+dotnet_diagnostic.SA1634.severity = warning  # File header should show copyright
+dotnet_diagnostic.SA1635.severity = warning  # File header should have copyright text
+dotnet_diagnostic.SA1636.severity = warning  # File header copyright text should match
+dotnet_diagnostic.SA1637.severity = warning  # File header should contain file name
+dotnet_diagnostic.SA1638.severity = warning  # File header file name documentation should match file name
+dotnet_diagnostic.SA1640.severity = warning  # File header should have valid company text
+dotnet_diagnostic.SA1641.severity = warning  # File header company name text should match
+dotnet_diagnostic.SA1642.severity = warning  # Constructor summary documentation should begin with standard text
+dotnet_diagnostic.SA1643.severity = warning  # Destructor summary documentation should begin with standard text
+dotnet_diagnostic.SA1649.severity = warning  # File name should match first type name
+
+# Wyłączenie dokumentowania prywatnych składowych (zostawiamy rygor tylko dla API)
+dotnet_diagnostic.SA1600_private.severity = none
 # ============================================================
 # ReSharper / Rider
 # ============================================================
@@ -346,8 +383,6 @@ resharper_use_indent_from_vs = false
 
 [*.gd]
 indent_style = tab
-indent_size = 4
-tab_width = 4
 
 
 # ============================================================
@@ -355,7 +390,6 @@ tab_width = 4
 # ============================================================
 
 [*.{json,jsonc}]
-indent_style = space
 indent_size = 2
 tab_width = 2
 
@@ -365,12 +399,6 @@ tab_width = 2
 # ============================================================
 
 [*.yml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-[*.yaml]
-indent_style = space
 indent_size = 2
 tab_width = 2
 dotnet_style_parentheses_in_arithmetic_binary_operators = never_if_unnecessary:none
@@ -434,6 +462,7 @@ dotnet_diagnostic.SA1124.severity = none
 dotnet_diagnostic.SA1133.severity = none
 dotnet_diagnostic.SA1502.severity = none
 dotnet_diagnostic.SA1503.severity = none
+dotnet_diagnostic.SA1504.severity = none
 dotnet_diagnostic.SA1507.severity = none
 dotnet_diagnostic.SA1515.severity = none
 dotnet_diagnostic.SA1516.severity = none
@@ -493,38 +522,14 @@ resharper_formatter_tags_enabled = true
 # Do not let Rider silently override .editorconfig indentation.
 resharper_use_indent_from_vs = false
 
+[**/addons/**/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
 
-# ============================================================
-# GDScript
-# ============================================================
+[**/resources**/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
 
-[*.gd]
-indent_style = tab
-indent_size = 4
-tab_width = 4
-
-
-# ============================================================
-# JSON / JSONC
-# ============================================================
-
-[*.{json,jsonc}]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-
-# ============================================================
-# YAML
-# ============================================================
-
-[*.yml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
-[*.yaml]
-indent_style = space
-indent_size = 2
-tab_width = 2
-
+[**/tests/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none

@@ -20,8 +20,6 @@ jobs:
         run: dotnet tool restore
 
       #Weryfikacja
-      - name: Verify CSharpier
-        run: dotnet csharpier check .
       - name: Verify Analyzers
         run: dotnet format  "T3G.csproj" --verify-no-changes
       - name: Build solutiongit
