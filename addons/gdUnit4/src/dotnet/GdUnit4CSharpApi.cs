@@ -1,7 +1,13 @@
+// =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+// <copyright file="GdUnit4CSharpApi.cs" company="Klepacze Games">
+// Copyright (c) Klepacze Games. All rights reserved.
+// </copyright>
+// =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
 // Copyright (c) 2025 Mike Schulze
 // MIT License - See LICENSE file in the repository root for full license text
-#pragma warning disable IDE1006
-namespace gdUnit4.addons.gdUnit4.src.dotnet;
+#pragma warning disable IDE1006, SA1300
+namespace GdUnit4.Addons.gdUnit4.src.dotnet;
 #pragma warning restore IDE1006
 
 #if GDUNIT4NET_API_V5
@@ -32,7 +38,7 @@ public partial class GdUnit4CSharpApi : RefCounted
 #pragma warning restore CA1711
 
 #pragma warning disable CA2213, SA1201
-    private CancellationTokenSource? executionCts;
+    private CancellationTokenSource _executionCts;
 #pragma warning restore CA2213, SA1201
 
     /// <summary>
@@ -68,7 +74,7 @@ public partial class GdUnit4CSharpApi : RefCounted
                     ["code_file_path"] = descriptor.CodeFilePath ?? string.Empty,
                     ["simple_name"] = descriptor.SimpleName,
                     ["fully_qualified_name"] = descriptor.FullyQualifiedName,
-                    ["assembly_location"] = descriptor.AssemblyPath
+                    ["assembly_location"] = descriptor.AssemblyPath,
                 })
                 .Aggregate(
                     new Array<Dictionary>(),
@@ -111,8 +117,8 @@ public partial class GdUnit4CSharpApi : RefCounted
     {
         if (what != NotificationPredelete)
             return;
-        executionCts?.Dispose();
-        executionCts = null;
+        _executionCts?.Dispose();
+        _executionCts = null;
     }
 
     /// <summary>
@@ -125,15 +131,15 @@ public partial class GdUnit4CSharpApi : RefCounted
         try
         {
             // Cancel any ongoing execution
-            executionCts?.Cancel();
-            executionCts?.Dispose();
+            _executionCts?.Cancel();
+            _executionCts?.Dispose();
 
             // Create new cancellation token source
-            executionCts = new CancellationTokenSource();
+            _executionCts = new CancellationTokenSource();
 
             Debug.Assert(tests != null, nameof(tests) + " != null");
             var testSuiteNodes = new List<TestSuiteNode> { BuildTestSuiteNodeFrom(tests) };
-            GdUnit4NetApiGodotBridge.ExecuteAsync(testSuiteNodes, listener, executionCts.Token)
+            GdUnit4NetApiGodotBridge.ExecuteAsync(testSuiteNodes, listener, _executionCts.Token)
                 .GetAwaiter()
                 .OnCompleted(() => EmitSignal(SignalName.ExecutionCompleted));
         }
@@ -153,7 +159,7 @@ public partial class GdUnit4CSharpApi : RefCounted
     {
         try
         {
-            executionCts?.Cancel();
+            _executionCts?.Cancel();
         }
 #pragma warning disable CA1031
         catch (Exception e)
@@ -186,7 +192,7 @@ public partial class GdUnit4CSharpApi : RefCounted
                 ManagedMethod = test["test_name"].AsString(),
                 LineNumber = test["line_number"].AsInt32(),
                 AttributeIndex = test["attribute_index"].AsInt32(),
-                RequireRunningGodotEngine = test["require_godot_runtime"].AsBool()
+                RequireRunningGodotEngine = test["require_godot_runtime"].AsBool(),
             })
             .ToList();
 
@@ -197,7 +203,7 @@ public partial class GdUnit4CSharpApi : RefCounted
             ManagedType = managedType,
             AssemblyPath = assemblyLocation,
             SourceFile = sourceFile,
-            Tests = testCaseNodes
+            Tests = testCaseNodes,
         };
     }
 }
