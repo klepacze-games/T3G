@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cp2077hkwhihb"]
+
+[ext_resource type="Script" uid="uid://bjc5wxkdf1t50" path="res://tests/CameraScript.cs" id="1_tmpko"]
+
+[node name="CameraFocusPoint" type="Node3D" unique_id=1217566065 node_paths=PackedStringArray("_camera3D")]
+script = ExtResource("1_tmpko")
+_camera3D = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=65626538]
+transform = Transform3D(-4.371139e-08, -0.5, 0.8660254, 0, 0.8660254, 0.5, -1, 2.1855694e-08, -3.7855173e-08, 2, 2, 0)
+projection = 1
+fov = 160.0
+size = 1.0056647
