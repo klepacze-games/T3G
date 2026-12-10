@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bsqd3yap8i5vy"]
 
-[ext_resource type="Script" uid="uid://dcnhjxe6b75yl" path="res://tests/PlayerMain.cs" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://bsfdlyaqjecvi" path="res://tests/SaveGameTest.cs" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://dcnhjxe6b75yl" path="res://tests/PlayerMain.cs" id="1_vkd5j"]
+[ext_resource type="Script" uid="uid://bsfdlyaqjecvi" path="res://tests/SaveGameTest.cs" id="2_65vxj"]
+[ext_resource type="PackedScene" uid="uid://cp2077hkwhihb" path="res://src/common/scenes/camera_focus_point.tscn" id="2_g4chu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5sx7p"]
 
@@ -15,30 +16,31 @@ size = Vector3(14.534637, 0.001, 11.056641)
 [node name="Main" type="Node3D" unique_id=1000632844]
 
 [node name="PlayerTest" type="CharacterBody3D" parent="." unique_id=1787099912 node_paths=PackedStringArray("_saveGameTest")]
-script = ExtResource("1_0xm2m")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9736872, 0)
+script = ExtResource("1_vkd5j")
 _saveGameTest = NodePath("../SaveGameTest")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerTest" unique_id=1871917140]
 shape = SubResource("SphereShape3D_5sx7p")
 
-[node name="Camera3D" type="Camera3D" parent="PlayerTest" unique_id=869633590]
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerTest" unique_id=983241475]
 mesh = SubResource("CapsuleMesh_5sx7p")
 
+[node name="CameraFocusPoint" parent="PlayerTest" unique_id=1217566065 instance=ExtResource("2_g4chu")]
+
 [node name="SaveGameTest" type="Node" parent="." unique_id=1047619856 node_paths=PackedStringArray("_playerMain")]
-script = ExtResource("2_h2yge")
+script = ExtResource("2_65vxj")
 _playerMain = NodePath("../PlayerTest")
 
 [node name="floor" type="Area3D" parent="." unique_id=180751583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1842647, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1975138841]
-transform = Transform3D(0.9993759, 0, 0.035324655, 0, 1, 0, -0.035324655, 0, 0.9993759, -4.144333, -0.4995, -3.256836)
+transform = Transform3D(9.993759, 0, 0.35324657, 0, 10, 0, -0.35324657, 0, 9.993759, 0, 0, 0)
 shape = SubResource("BoxShape3D_5sx7p")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=686368979]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
 mesh = SubResource("PlaneMesh_5sx7p")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=918119879]
