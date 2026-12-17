@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://br235nwu5j1b8"]
+
+[ext_resource type="PackedScene" uid="uid://bh8f5k6t4im26" path="res://src/player/Player.tscn" id="1_0vo1o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxva3"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vo1o"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lh37a"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0vo1o"]
+radius = 0.25
+height = 0.5
+
+[node name="Main" type="Node3D" unique_id=1374625899]
+
+[node name="Player" parent="." unique_id=518213530 node_paths=PackedStringArray("_point") instance=ExtResource("1_0vo1o")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.4811425, 0.035999537)
+_point = NodePath("../Point")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=563924120]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1904786981]
+mesh = SubResource("BoxMesh_xxva3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=100580021]
+shape = SubResource("BoxShape3D_0vo1o")
+debug_color = Color(0.9569641, 0.21025819, 0, 0.41960785)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=268157097]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4.8513637, 0)
+light_energy = 6.538
+light_indirect_energy = 16.0
+spot_range = 33.261
+spot_angle = 76.13
+
+[node name="Point" type="MeshInstance3D" parent="." unique_id=1128300513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7268088, 0)
+material_override = SubResource("StandardMaterial3D_lh37a")
+mesh = SubResource("SphereMesh_0vo1o")
