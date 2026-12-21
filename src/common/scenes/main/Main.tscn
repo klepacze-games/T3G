@@ -9,16 +9,20 @@ size = Vector3(10, 1, 10)
 size = Vector3(10, 1, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lh37a"]
-albedo_color = Color(1, 0, 0, 1)
+blend_mode = 3
+albedo_color = Color(0, 0.2666664, 1, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_0vo1o"]
 radius = 0.25
 height = 0.5
 
+[sub_resource type="BoxMesh" id="BoxMesh_0vo1o"]
+
 [node name="Main" type="Node3D" unique_id=1374625899]
 
-[node name="Player" parent="." unique_id=518213530 node_paths=PackedStringArray("_point") instance=ExtResource("1_0vo1o")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.4811425, 0.035999537)
+[node name="Player" parent="." unique_id=518213530 node_paths=PackedStringArray("_hero", "_point") instance=ExtResource("1_0vo1o")]
+transform = Transform3D(1, 0, 0, 0, 0.9034025, 0.42879358, 0, -0.42879358, 0.9034025, 0, 5.4811425, 5.3861322)
+_hero = NodePath("../Hero")
 _point = NodePath("../Point")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=563924120]
@@ -38,6 +42,19 @@ spot_range = 33.261
 spot_angle = 76.13
 
 [node name="Point" type="MeshInstance3D" parent="." unique_id=1128300513]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7268088, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72680855, 0)
 material_override = SubResource("StandardMaterial3D_lh37a")
 mesh = SubResource("SphereMesh_0vo1o")
+
+[node name="Hero" type="MeshInstance3D" parent="." unique_id=1421250715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9944153, 0)
+mesh = SubResource("BoxMesh_0vo1o")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=760217017]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=2102405740]
+offset_right = 90.0
+offset_bottom = 36.0
+text = "Phase Changed"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="Player" method="OnButtonPressed"]
