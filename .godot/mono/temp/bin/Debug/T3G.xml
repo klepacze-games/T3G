@@ -1,0 +1,1637 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>T3G</name>
+    </assembly>
+    <members>
+        <member name="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi">
+            <summary>
+                The GdUnit4 GDScript - C# API wrapper.
+            </summary>
+        </member>
+        <member name="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.ExecutionCompletedEventHandler">
+            <summary>
+                The signal to be emitted when the execution is completed.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.IsApiLoaded">
+            <summary>
+                Indicates if the API loaded.
+            </summary>
+            <returns>Returns true if the API already loaded.</returns>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.DiscoverTests(Godot.CSharpScript)">
+            <summary>
+                Runs test discovery on the given script.
+            </summary>
+            <param name="sourceScript">The script to be scanned.</param>
+            <returns>The list of tests discovered as dictionary.</returns>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.CreateTestSuite(System.String,System.Int32,System.String)">
+            <summary>
+            Creates a test suite based on the specified source path and line number.
+            </summary>
+            <param name="sourcePath">The path to the source file from which to create the test suite.</param>
+            <param name="lineNumber">The line number in the source file where the method to test is defined.</param>
+            <param name="testSuitePath">The path where the test suite should be created.</param>
+            <returns>A dictionary containing information about the created test suite.</returns>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.Version">
+            <summary>
+            Gets the version of the GdUnit4 assembly.
+            </summary>
+            <returns>The version string of the GdUnit4 assembly.</returns>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi._Notification(System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.ExecuteAsync(Godot.Collections.Array{Godot.Collections.Dictionary},Godot.Callable)">
+            <summary>
+                Executes the tests and using the listener for reporting the results.
+            </summary>
+            <param name="tests">A list of tests to be executed.</param>
+            <param name="listener">The listener to report the results.</param>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.CancelExecution">
+            <summary>
+                Will cancel the current test execution.
+            </summary>
+        </member>
+        <member name="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.IsApiLoaded">
+            <summary>
+            Cached name for the 'IsApiLoaded' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.DiscoverTests">
+            <summary>
+            Cached name for the 'DiscoverTests' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.CreateTestSuite">
+            <summary>
+            Cached name for the 'CreateTestSuite' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.Version">
+            <summary>
+            Cached name for the 'Version' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName._Notification">
+            <summary>
+            Cached name for the '_Notification' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.ExecuteAsync">
+            <summary>
+            Cached name for the 'ExecuteAsync' method.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.MethodName.CancelExecution">
+            <summary>
+            Cached name for the 'CancelExecution' method.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.SignalName.ExecutionCompleted">
+            <summary>
+            Cached name for the 'ExecutionCompleted' signal.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.GetGodotSignalList">
+            <summary>
+            Get the signal information for all the signals declared in this class.
+            This method is used by Godot to register the available signals in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="E:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.ExecutionCompleted">
+            <inheritdoc cref="T:GdUnit4.Addons.gdUnit4.src.dotnet.GdUnit4CSharpApi.ExecutionCompletedEventHandler"/>
+        </member>
+        <member name="T:GdUnit4.TestRunner.GdUnit4TestRunnerScene">
+            <summary>
+                The GdUnit4Net test runner scene.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.TestRunner.GdUnit4TestRunnerScene._Initialize">
+            <inheritdoc />
+        </member>
+        <member name="T:GdUnit4.TestRunner.GdUnit4TestRunnerScene.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:GdUnit4.TestRunner.GdUnit4TestRunnerScene.MethodName._Initialize">
+            <summary>
+            Cached name for the '_Initialize' method.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.TestRunner.GdUnit4TestRunnerScene.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.TestRunner.GdUnit4TestRunnerScene.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:GdUnit4.TestRunner.GdUnit4TestRunnerScene.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:GdUnit4.TestRunner.GdUnit4TestRunnerScene.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:GdUnit4.TestRunner.GdUnit4TestRunnerScene.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:GdUnit4.TestRunner.GdUnit4TestRunnerScene.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.CardEntity">
+            <summary>
+            Card entity is live object created during game to represent player cards. Each entity have their UID, and
+            data of original template card. This form allow us to safely save every card, and easily recreate it or modify.
+            </summary>
+            <param name="cardData">Template card to build entity. Entity on create is a perfect copy of template.</param>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardEntity.#ctor(T3G.Common.Cards.CardData.CardTemplate)">
+            <summary>
+            Card entity is live object created during game to represent player cards. Each entity have their UID, and
+            data of original template card. This form allow us to safely save every card, and easily recreate it or modify.
+            </summary>
+            <param name="cardData">Template card to build entity. Entity on create is a perfect copy of template.</param>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.CardName">
+            <summary>
+            Gets or sets name of card to display.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.CardDescription">
+            <summary>
+            Gets or sets description of card to display. Description should be ass short as possible.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.CardCost">
+            <summary>
+            Gets or sets description of card to display. This value will be needed to play this card. If value is
+            bigger than player energy, card will be unplayable.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.CardType">
+            <summary>
+            Gets or sets card types of card.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.CardClasses">
+            <summary>
+            Gets or sets classes of card to display. Card will get bonuses when all conditions for are reached.
+            Card can have more than one class.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardEntity.ResultScene">
+            <summary>
+            Gets or sets result of card when played.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.CardTemplate">
+            <summary>
+            Card data is static object, defining default variants of every card in game. Combined with card entity, it gives us
+            final version of card.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.CardName">
+            <summary>
+            Gets or sets displayed name of card.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.CardDescription">
+            <summary>
+            Gets or sets card description.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.CardCost">
+            <summary>
+            Gets or sets card play cost.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.CardType">
+            <summary>
+            Gets or sets card type. Default type is none.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.CardClasses">
+            <summary>
+            Gets or sets card classes flags. Default class is none.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Cards.CardData.CardTemplate.ResultScene">
+            <summary>
+            Gets or sets result scene. This scene is instantiated on card play.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.CardTemplate.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardTemplate.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.CardTemplate.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.CardName">
+            <summary>
+            Cached name for the 'CardName' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.CardDescription">
+            <summary>
+            Cached name for the 'CardDescription' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.CardCost">
+            <summary>
+            Cached name for the 'CardCost' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.CardType">
+            <summary>
+            Cached name for the 'CardType' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.CardClasses">
+            <summary>
+            Cached name for the 'CardClasses' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.CardTemplate.PropertyName.ResultScene">
+            <summary>
+            Cached name for the 'ResultScene' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardTemplate.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardTemplate.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardTemplate.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.CardTemplate.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.CardTemplate.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.ECardClasses">
+            <summary>
+            Contains cards classes.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.None">
+            <summary>
+            Represent no class, Default value.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.Bloody">
+            <summary>
+            Represent bloody card class.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.Technological">
+            <summary>
+            Represent technological card class.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.Magical">
+            <summary>
+            Represent magical card class.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.Naturals">
+            <summary>
+            Represent natural card class.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardClasses.Destructive">
+            <summary>
+            Represent destructive card class.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.ECardTypes">
+            <summary>
+            Card type contains type of card.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardTypes.None">
+            <summary>
+            Represent default card type.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardTypes.Spell">
+            <summary>
+            Spells are one use cards. Its effect is played instantly.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.ECardTypes.Building">
+            <summary>
+            Buildings cards, are objects placeable in world.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.NCard">
+            <summary>
+            .
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.#ctor(T3G.Common.Cards.CardData.CardEntity)">
+            <summary>
+            Initializes a new instance of the <see cref="T:T3G.Common.Cards.CardData.NCard"/> class.
+            </summary>
+            <param name="cardEntity">Entity to create as a card.</param>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:T3G.Common.Cards.CardData.NCard"/> class.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard._EnterTree">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.NCard.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.NCard.MethodName._EnterTree">
+            <summary>
+            Cached name for the '_EnterTree' method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.NCard.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.NCard.PropertyName.Card">
+            <summary>
+            Cached name for the 'Card' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.NCard.PropertyName.CardNameLabel">
+            <summary>
+            Cached name for the 'CardNameLabel' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.NCard.PropertyName.CardDescriptionLabel">
+            <summary>
+            Cached name for the 'CardDescriptionLabel' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.CardData.NCard.PropertyName.CardCostLabel">
+            <summary>
+            Cached name for the 'CardCostLabel' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.CardData.NCard.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Cards.CardData.NCard.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardGraveyard">
+            <inheritdoc />
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardGraveyard.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardGraveyard.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardGraveyard.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardGraveyard.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardGraveyard.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardGraveyard.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardHand">
+            <inheritdoc />
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand._Ready">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand._EnterTree">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand._Draw">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.ArrangeHand">
+            <summary>
+            Arrange card on hand, by circle.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.RemoveCardOnPressed">
+            <summary>
+            Remove card on hand.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.AddCardOnPressed">
+            <summary>
+            Add card to hand.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.CalculateParameters">
+            <summary>
+            Calculate a lenght and start position of arc, for drawing.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.CalculateOffset">
+            <summary>
+            Calculate offset including screen offset, and custom offset.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.CalculateScreenOffset">
+            <summary>
+            Calculate screen offset, for fixed position of hand arc.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardHand.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName._Ready">
+            <summary>
+            Cached name for the '_Ready' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName._EnterTree">
+            <summary>
+            Cached name for the '_EnterTree' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName._Draw">
+            <summary>
+            Cached name for the '_Draw' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.ArrangeHand">
+            <summary>
+            Cached name for the 'ArrangeHand' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.RemoveCardOnPressed">
+            <summary>
+            Cached name for the 'RemoveCardOnPressed' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.AddCardOnPressed">
+            <summary>
+            Cached name for the 'AddCardOnPressed' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.CalculateParameters">
+            <summary>
+            Cached name for the 'CalculateParameters' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.CalculateOffset">
+            <summary>
+            Cached name for the 'CalculateOffset' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.MethodName.CalculateScreenOffset">
+            <summary>
+            Cached name for the 'CalculateScreenOffset' method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardHand.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.DefaultOffset">
+            <summary>
+            Cached name for the 'DefaultOffset' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.FinalOffset">
+            <summary>
+            Cached name for the 'FinalOffset' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.HandWidth">
+            <summary>
+            Cached name for the 'HandWidth' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.ArcLength">
+            <summary>
+            Cached name for the 'ArcLength' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.StartLengthRad">
+            <summary>
+            Cached name for the 'StartLengthRad' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.AddCard">
+            <summary>
+            Cached name for the 'AddCard' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.RemoveCard">
+            <summary>
+            Cached name for the 'RemoveCard' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.Radius">
+            <summary>
+            Cached name for the 'Radius' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.MaxHandWidth">
+            <summary>
+            Cached name for the 'MaxHandWidth' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName.Offset">
+            <summary>
+            Cached name for the 'Offset' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Cards.Managers.CardHand.PropertyName._cardScene">
+            <summary>
+            Cached name for the '_cardScene' field.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Cards.Managers.CardHand.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Cards.Managers.CardHand.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Bases.BaseComponent">
+            <summary>
+            Base component.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Bases.BaseComponent.Parent">
+            <summary>
+            Gets or sets hold reference to main node of Entity.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent._EnterTree">
+            <inheritdoc />
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent._GetConfigurationWarnings">
+            <inheritdoc />
+        </member>
+        <member name="T:T3G.Common.Components.Bases.BaseComponent.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Bases.BaseComponent.MethodName._EnterTree">
+            <summary>
+            Cached name for the '_EnterTree' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Bases.BaseComponent.MethodName._GetConfigurationWarnings">
+            <summary>
+            Cached name for the '_GetConfigurationWarnings' method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Bases.BaseComponent.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Bases.BaseComponent.PropertyName.Parent">
+            <summary>
+            Cached name for the 'Parent' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Bases.BaseComponent.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Bases.BaseComponent.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Building">
+            <summary>
+            Class for building, containing data about it.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Entities.Building.BuildingData">
+            <summary>
+            Gets data about building.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Building.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Building.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Building.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Building.PropertyName.BuildingData">
+            <summary>
+            Cached name for the 'BuildingData' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Building.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Building.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Building.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Building.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Building.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Enemy">
+            <summary>
+            Class for enemy characters, containing data about it.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Entities.Enemy.EnemyResource">
+            <summary>
+            Gets data about enemy.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Enemy.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Enemy.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Enemy.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Enemy.PropertyName.EnemyResource">
+            <summary>
+            Cached name for the 'EnemyResource' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Enemy.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Enemy.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Enemy.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Enemy.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Enemy.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Entity">
+            <summary>
+            It's base abstract class of any other Entity in game like Building, Hero or Enemy.
+            Contains shared functions and behaviors of every one component.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity._Ready">
+            <inheritdoc />
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.AddParent(T3G.Common.Components.Bases.BaseComponent)">
+            <summary>
+            Help method for recursively adding parent to components.
+            </summary>
+            <param name="component">Component to add parent.</param>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Entity.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Entity.MethodName._Ready">
+            <summary>
+            Cached name for the '_Ready' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Entity.MethodName.AddParent">
+            <summary>
+            Cached name for the 'AddParent' method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Entity.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Entity.PropertyName.Parent">
+            <summary>
+            Cached name for the 'Parent' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Entity.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Entity.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Hero">
+            <summary>
+            Class for Hero characters, containing data about it.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Entities.Hero.HeroData">
+            <summary>
+            Gets data about hero.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Hero.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Hero.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Hero.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Entities.Hero.PropertyName.HeroData">
+            <summary>
+            Cached name for the 'HeroData' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Hero.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Hero.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Hero.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Entities.Hero.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Entities.Hero.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Enums.EnemyTypeEnum">
+            <summary>
+            Enemy Types options.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.EnemyTypeEnum.Normal">
+            <summary>
+            Normal and common enemies, commonly spawned at game.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.EnemyTypeEnum.Elite">
+            <summary>
+            Elite entities spawning, rarely at Normal Nodes, and commonly on Elite Nodes.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.EnemyTypeEnum.Boss">
+            <summary>
+            Entities spawning as a Bosses.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Enums.RingsEnum">
+            <summary>
+            The Rings of Emfenis.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.RingsEnum.Echo">
+            <summary>
+            First Ring of Emfenis.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.RingsEnum.Mirror">
+            <summary>
+            Second Ring of Emfenis.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Enums.RingsEnum.Shine">
+            <summary>
+            Third Ring of Emfenis.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent">
+            <summary>
+            Component managing entity health, damage, and healing.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent.HealthChangedEventHandler">
+            <summary>
+            Emits whenever object health level changed.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent.DiedEventHandler">
+            <summary>
+            Emits when object health is below zero.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.HealthData">
+            <summary>
+            Gets or sets health data.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.MaxHealth">
+            <summary>
+            Gets or sets object max health value. When Max health changed, scale current health up or down.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.CurrentHealth">
+            <summary>
+            Gets or sets object current health value.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.HealthLevel">
+            <summary>
+            Gets current health percentage in range 0.0 to 1.0.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.IsHealthFull">
+            <summary>
+            Gets a value indicating whether object is fully healed.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Modules.HealthComponent.IsDead">
+            <summary>
+            Gets a value indicating whether object is dead.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent._GetConfigurationWarnings">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent._Ready">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.Initialize">
+            <summary>
+            Initialize health component parameters.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.Heal(System.Double)">
+            <summary>
+            Restore object's health by given amount to <see cref="F:T3G.Common.Components.Modules.HealthComponent._maxHealth">MaxHealth</see> value.
+            </summary>
+            <param name="hpToHeal">Health amount to restore.</param>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.TakeDamage(System.Double)">
+            <summary>
+            Deals damages of given amount to object.
+            </summary>
+            <param name="damageAmount">Damage to deal.</param>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.IncreaseMaxHealth(System.Double)">
+            <summary>
+            Increase object max health by given amount and return its current value.
+            </summary>
+            <param name="healthToIncrease">Health amount to increase <see cref="P:T3G.Common.Components.Modules.HealthComponent.MaxHealth"/>.</param>
+            <returns>Current value of <see cref="P:T3G.Common.Components.Modules.HealthComponent.MaxHealth"/>.</returns>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.DecreaseMaxHealth(System.Double)">
+            <summary>
+            Decrease object <see cref="P:T3G.Common.Components.Modules.HealthComponent.MaxHealth"/> by given value.
+            </summary>
+            <param name="healthToDecrease">Health amount to decrease.</param>
+            <returns>Current <see cref="P:T3G.Common.Components.Modules.HealthComponent.MaxHealth"/>.</returns>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName._GetConfigurationWarnings">
+            <summary>
+            Cached name for the '_GetConfigurationWarnings' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName._Ready">
+            <summary>
+            Cached name for the '_Ready' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName.Initialize">
+            <summary>
+            Cached name for the 'Initialize' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName.Heal">
+            <summary>
+            Cached name for the 'Heal' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName.TakeDamage">
+            <summary>
+            Cached name for the 'TakeDamage' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName.IncreaseMaxHealth">
+            <summary>
+            Cached name for the 'IncreaseMaxHealth' method.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.MethodName.DecreaseMaxHealth">
+            <summary>
+            Cached name for the 'DecreaseMaxHealth' method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.GetGodotMethodList">
+            <summary>
+            Get the method information for all the methods declared in this class.
+            This method is used by Godot to register the available methods in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.HealthData">
+            <summary>
+            Cached name for the 'HealthData' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.MaxHealth">
+            <summary>
+            Cached name for the 'MaxHealth' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.CurrentHealth">
+            <summary>
+            Cached name for the 'CurrentHealth' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.HealthLevel">
+            <summary>
+            Cached name for the 'HealthLevel' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.IsHealthFull">
+            <summary>
+            Cached name for the 'IsHealthFull' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName.IsDead">
+            <summary>
+            Cached name for the 'IsDead' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName._currentHealth">
+            <summary>
+            Cached name for the '_currentHealth' field.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName._maxHealth">
+            <summary>
+            Cached name for the '_maxHealth' field.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.PropertyName._healthData">
+            <summary>
+            Cached name for the '_healthData' field.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponent.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.SignalName.HealthChanged">
+            <summary>
+            Cached name for the 'HealthChanged' signal.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponent.SignalName.Died">
+            <summary>
+            Cached name for the 'Died' signal.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponent.GetGodotSignalList">
+            <summary>
+            Get the signal information for all the signals declared in this class.
+            This method is used by Godot to register the available signals in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="E:T3G.Common.Components.Modules.HealthComponent.HealthChanged">
+            <inheritdoc cref="T:T3G.Common.Components.Modules.HealthComponent.HealthChangedEventHandler"/>
+        </member>
+        <member name="E:T3G.Common.Components.Modules.HealthComponent.Died">
+            <inheritdoc cref="T:T3G.Common.Components.Modules.HealthComponent.DiedEventHandler"/>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponentResource.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponentResource.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponentResource.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponentResource.PropertyName.MaxHealth">
+            <summary>
+            Cached name for the 'MaxHealth' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Modules.HealthComponentResource.PropertyName.CurrentHealth">
+            <summary>
+            Cached name for the 'CurrentHealth' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponentResource.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponentResource.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponentResource.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Modules.HealthComponentResource.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Modules.HealthComponentResource.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.BuildingResource">
+            <summary>
+            Resource class containing basic information about a Building.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.BuildingResource.DisplayName">
+            <summary>
+            Gets contains visible name of building.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.BuildingResource.Description">
+            <summary>
+            Gets contains a description of building.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.BuildingResource.Cost">
+            <summary>
+            Gets contains a base cost of placing down this tower.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.BuildingResource.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.BuildingResource.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.BuildingResource.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.BuildingResource.PropertyName.DisplayName">
+            <summary>
+            Cached name for the 'DisplayName' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.BuildingResource.PropertyName.Description">
+            <summary>
+            Cached name for the 'Description' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.BuildingResource.PropertyName.Cost">
+            <summary>
+            Cached name for the 'Cost' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.BuildingResource.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.BuildingResource.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.BuildingResource.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.BuildingResource.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.BuildingResource.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.EnemyResource">
+            <summary>
+            Resource class containing basic information about an Enemy.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.EnemyResource.DisplayName">
+            <summary>
+            Gets contains visible name of building.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.EnemyResource.Description">
+            <summary>
+            Gets contains a description of building.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.EnemyResource.Ring">
+            <summary>
+            Gets contains information about in witch regions should spawn this enemy.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.EnemyResource.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.EnemyResource.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.EnemyResource.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.EnemyResource.PropertyName.DisplayName">
+            <summary>
+            Cached name for the 'DisplayName' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.EnemyResource.PropertyName.Description">
+            <summary>
+            Cached name for the 'Description' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.EnemyResource.PropertyName.Ring">
+            <summary>
+            Cached name for the 'Ring' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.EnemyResource.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.EnemyResource.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.EnemyResource.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.EnemyResource.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.EnemyResource.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.HeroResource">
+            <summary>
+            Resource class containing basic information about an Enemy.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.HeroResource.DisplayName">
+            <summary>
+            Gets contains visible name of hero.
+            </summary>
+        </member>
+        <member name="P:T3G.Common.Components.Resources.HeroResource.Description">
+            <summary>
+            Gets contains a description of hero.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.HeroResource.MethodName">
+            <summary>
+            Cached StringNames for the methods contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.HeroResource.GodotInternal.GetGodotClassTrampolines(Godot.Bridge.TrampolineCollectors,Godot.Bridge.TrampolineCollectionOptions)">
+            <summary>
+            Collects the trampolines for all the members visible to Godot.
+            This method is used by Godot to collect the trampolines to call this class's members from the native side.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.HeroResource.PropertyName">
+            <summary>
+            Cached StringNames for the properties and fields contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.HeroResource.PropertyName.DisplayName">
+            <summary>
+            Cached name for the 'DisplayName' property.
+            </summary>
+        </member>
+        <member name="F:T3G.Common.Components.Resources.HeroResource.PropertyName.Description">
+            <summary>
+            Cached name for the 'Description' property.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.HeroResource.GetGodotPropertyList">
+            <summary>
+            Get the property information for all the properties declared in this class.
+            This method is used by Godot to register the available properties in the editor.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.HeroResource.GetGodotPropertyDefaultValues">
+            <summary>
+            Get the default values for all properties declared in this class.
+            This method is used by Godot to determine the value that will be
+            used by the inspector when resetting properties.
+            Do not call this method.
+            </summary>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.HeroResource.SaveGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:T3G.Common.Components.Resources.HeroResource.RestoreGodotObjectData(Godot.Bridge.GodotSerializationInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:T3G.Common.Components.Resources.HeroResource.SignalName">
+            <summary>
+            Cached StringNames for the signals contained in this class, for fast lookup.
+            </summary>
+        </member>
+        <member name="T:T3G.Tests.HealthComponentTest">
+            <summary>
+            Test Health Componenet mechanisms.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.Setup">
+            <summary>
+            Tests configuration.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_HealTest">
+            <summary>
+            Healing method test.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_HealthChangedSignalTest">
+            <summary>
+            Health changed test.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_TakeDamageTest">
+            <summary>
+            Take Damage method test.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_DiedSignalTest">
+            <summary>
+            Died signal test.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_MaxHeal">
+            <summary>
+            Test thath heal is in max range.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthComponent_Percentage">
+            <summary>
+            Test percentage value object health.
+            </summary>
+        </member>
+        <member name="M:T3G.Tests.HealthComponentTest.HealthCompoent_CurrentHealthChangeOnMaxChange">
+            <summary>
+            Test that current health value changes when max health changes.
+            </summary>
+        </member>
+    </members>
+</doc>
