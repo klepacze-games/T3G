@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dc3r4hxgps4ed"]
+
+[ext_resource type="Script" uid="uid://bq58i1ovymjs" path="res://src/common/cards/cardData/CardData.cs" id="1_xndqs"]
+
+[resource]
+script = ExtResource("1_xndqs")
+metadata/_custom_type_script = "uid://bq58i1ovymjs"

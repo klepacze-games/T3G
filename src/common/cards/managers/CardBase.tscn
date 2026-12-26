@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ysiywv525who"]
+
+[ext_resource type="Script" uid="uid://b1vt22ejdnjol" path="res://src/common/cards/cardData/NCard.cs" id="1_h50mg"]
+[ext_resource type="Script" uid="uid://bq58i1ovymjs" path="res://src/common/cards/cardData/CardTemplate.cs" id="2_i3bni"]
+
+[sub_resource type="PackedScene" id="PackedScene_kaglq"]
+
+[sub_resource type="Resource" id="Resource_h50mg"]
+script = ExtResource("2_i3bni")
+CardName = "Testowa Karta"
+CardDescription = "Troche opisu"
+CardCost = 2
+CardType = 1
+CardClasses = 1
+ResultScene = SubResource("PackedScene_kaglq")
+metadata/_custom_type_script = "uid://bq58i1ovymjs"
+
+[node name="Control" type="Node2D" unique_id=1265837021 node_paths=PackedStringArray("CardNameLabel", "CardDescriptionLabel", "CardCostLabel")]
+script = ExtResource("1_h50mg")
+Card = SubResource("Resource_h50mg")
+CardNameLabel = NodePath("Panel/MarginContainer/VBoxContainer/Panel/MarginContainer/Label")
+CardDescriptionLabel = NodePath("Panel/MarginContainer/VBoxContainer/Panel2/Label")
+CardCostLabel = NodePath("Panel/Panel2/Label")
+
+[node name="Panel" type="Panel" parent="." unique_id=2068527775]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -355.0
+offset_right = 103.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1884218366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=670226120]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Panel/MarginContainer/VBoxContainer" unique_id=2112556905]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MarginContainer/VBoxContainer/Panel" unique_id=1669694348]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/Panel/MarginContainer" unique_id=1187118565]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 20
+text = "Testowa Karta"
+
+[node name="Panel2" type="Panel" parent="Panel/MarginContainer/VBoxContainer" unique_id=640288806]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/Panel2" unique_id=1455471]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Troche opisu"
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=420233202]
+layout_mode = 1
+offset_left = -40.0
+offset_top = -29.0
+offset_right = 40.0
+offset_bottom = 51.0
+
+[node name="Label" type="Label" parent="Panel/Panel2" unique_id=1736410829]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "2"

@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
 
-namespace T3G.Common.Cards;
+namespace T3G.Common.Cards.Managers;
 
 /// <inheritdoc />
 [GlobalClass, Tool]
@@ -134,7 +134,7 @@ public partial class CardHand : Node2D
 
     #region DEBUG
 
-    #if DEBUG
+#if DEBUG
     /// <summary>
     /// Remove card on hand.
     /// </summary>
@@ -158,7 +158,7 @@ public partial class CardHand : Node2D
         AddChild(card);
         ArrangeHand();
     }
-    #endif
+#endif
 
     #endregion
 

@@ -1,3 +1,38 @@
 [gd_scene format=3 uid="uid://bovx8uu6vnv2v"]
 
-[node name="Main" type="Node2D" unique_id=90463348]
+[ext_resource type="Script" uid="uid://cgy05t57t0elk" path="res://src/common/cards/managers/CardHand.cs" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ysiywv525who" path="res://src/common/cards/managers/CardBase.tscn" id="2_0xm2m"]
+
+[node name="Control" type="Control" unique_id=373169321]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Remove" type="Button" parent="." unique_id=1513059256]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 578.0
+offset_right = 188.0
+offset_bottom = 636.0
+text = "Remove"
+
+[node name="Add" type="Button" parent="." unique_id=2132960714]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 512.0
+offset_right = 188.0
+offset_bottom = 570.0
+text = "Add
+"
+
+[node name="CardHand" type="Node2D" parent="." unique_id=1497899293 node_paths=PackedStringArray("AddCard", "RemoveCard")]
+script = ExtResource("1_0xm2m")
+_cardScene = ExtResource("2_0xm2m")
+AddCard = NodePath("../Add")
+RemoveCard = NodePath("../Remove")
+Radius = 1000
+MaxHandWidth = 1000
+metadata/_custom_type_script = "uid://cgy05t57t0elk"

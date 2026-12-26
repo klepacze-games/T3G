@@ -1,14 +1,15 @@
 // =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-// <copyright file="CardData.cs" company="Klepacze Games">
+// <copyright file="CardGraveyard.cs" company="Klepacze Games">
 // Copyright (c) Klepacze Games. All rights reserved.
 // </copyright>
 // =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
+using System;
 using Godot;
 
-namespace T3G.Common.Cards;
+namespace T3G.Common.Cards.Managers;
 
-[GlobalClass, Tool]
-public partial class CardData : Resource
+/// <inheritdoc />
+public partial class CardGraveyard : Node
 {
 }
