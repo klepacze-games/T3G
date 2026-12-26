@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("T3G")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+40ea03c1ca3b1c596b174c883cd4ba8d82d8de22")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c62f87ea74d0dbd66bc62dc2be6cbf8e8f7ab067")]
 [assembly: System.Reflection.AssemblyProductAttribute("T3G")]
 [assembly: System.Reflection.AssemblyTitleAttribute("T3G")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
