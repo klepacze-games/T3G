@@ -37,6 +37,11 @@ public class CardEntity(CardTemplate cardData)
     public uint CardCost { get; set; } = cardData.CardCost;
 
     /// <summary>
+    /// Gets or sets card icon texture.
+    /// </summary>
+    public Texture2D? CardIcon { get; set; } = cardData.CardIcon;
+
+    /// <summary>
     /// Gets or sets card types of card.
     /// </summary>
     public ECardTypes CardType { get; set; } = cardData.CardType;

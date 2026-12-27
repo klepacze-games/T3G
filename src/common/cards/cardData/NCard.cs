@@ -10,8 +10,13 @@ using Godot;
 namespace T3G.Common.Cards.CardData;
 
 /// <summary>
-/// .
+/// Node Card (NCard) is a visual representation of <see cref="CardEntity"/>. Node doesn't contain any additional data, and is
+/// a mirror copy of it. NCard is in third layer of card architecture.
 /// </summary>
+/// <remarks>
+/// <seealso cref="CardEntity"/> - second layer of card architecture.
+/// <seealso cref="CardTemplate"/> - first layer card architecture.
+/// </remarks>
 [Tool]
 public partial class NCard : Node2D
 {
@@ -24,12 +29,14 @@ public partial class NCard : Node2D
             field = value;
             if (field == null) return;
             Entity = new CardEntity(field);
+            UpdateCardDataView();
         }
     }
 
     [Export] private Label? CardNameLabel { get; set; }
     [Export] private Label? CardDescriptionLabel { get; set; }
     [Export] private Label? CardCostLabel { get; set; }
+    [Export] private TextureRect? CardIconTextureRect { get; set; }
 
     private CardEntity? Entity { get; set; }
 
@@ -46,11 +53,14 @@ public partial class NCard : Node2D
     public NCard() { }
 
     /// <inheritdoc/>
-    public override void _EnterTree()
+    public override void _EnterTree() => UpdateCardDataView();
+
+    private void UpdateCardDataView()
     {
         if (Entity is null) return;
         CardNameLabel?.Text = Entity.CardName;
         CardDescriptionLabel?.Text = Entity.CardDescription;
         CardCostLabel?.Text = Entity.CardCost.ToString();
+        CardIconTextureRect?.Texture = Entity.CardIcon;
     }
 }

@@ -34,6 +34,12 @@ public partial class CardTemplate : Resource
     public uint CardCost { get; set; } = 1;
 
     /// <summary>
+    /// Gets or sets card icon texture.
+    /// </summary>
+    [Export]
+    public Texture2D? CardIcon { get; set; } = null;
+
+    /// <summary>
     /// Gets or sets card type. Default type is none.
     /// </summary>
     [Export]
