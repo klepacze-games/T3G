@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bsqd3yap8i5vy"]
 
 [ext_resource type="Script" uid="uid://dcnhjxe6b75yl" path="res://tests/PlayerMain.cs" id="1_vkd5j"]
-[ext_resource type="Script" uid="uid://bsfdlyaqjecvi" path="res://tests/SaveGameTest.cs" id="2_65vxj"]
 [ext_resource type="PackedScene" uid="uid://cp2077hkwhihb" path="res://src/common/scenes/camera_focus_point.tscn" id="2_g4chu"]
+[ext_resource type="Script" uid="uid://bsfdlyaqjecvi" path="res://src/global/SaveGame.cs" id="3_65vxj"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_5sx7p"]
 
@@ -28,20 +28,19 @@ mesh = SubResource("CapsuleMesh_5sx7p")
 
 [node name="CameraFocusPoint" parent="PlayerTest" unique_id=1217566065 instance=ExtResource("2_g4chu")]
 
-[node name="SaveGameTest" type="Node" parent="." unique_id=1047619856 node_paths=PackedStringArray("_playerMain")]
-script = ExtResource("2_65vxj")
-_playerMain = NodePath("../PlayerTest")
+[node name="floor" type="Area3D" parent="PlayerTest" unique_id=180751583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1579518, 0)
 
-[node name="floor" type="Area3D" parent="." unique_id=180751583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1842647, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1975138841]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerTest/floor" unique_id=1975138841]
 transform = Transform3D(9.993759, 0, 0.35324657, 0, 10, 0, -0.35324657, 0, 9.993759, 0, 0, 0)
 shape = SubResource("BoxShape3D_5sx7p")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=686368979]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerTest/floor" unique_id=686368979]
 transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
 mesh = SubResource("PlaneMesh_5sx7p")
+
+[node name="SaveGameTest" type="Node" parent="." unique_id=1047619856]
+script = ExtResource("3_65vxj")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=918119879]
 transform = Transform3D(1, 0, 0, 0, -0.0015290214, 0.9999988, 0, -0.9999988, -0.0015290214, 0, 4.1763935, 0)

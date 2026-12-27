@@ -1,14 +1,16 @@
-using Godot;
 using System;
+using Godot;
 using Godot.Collections;
+using T3G.Global;
 
-public partial class PlayerMain : CharacterBody3D
+internal partial class PlayerMain : CharacterBody3D
 {
-	[Export] private SaveGameTest _saveGameTest;
+	[Export] private T3G.Global.SaveGame _saveGameTest;
 
 	public const float Speed = 5.0f;
 	public const float JumpVelocity = 4.5f;
 
+    /// <inheritdoc/>
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector3 velocity = Velocity;
@@ -40,13 +42,24 @@ public partial class PlayerMain : CharacterBody3D
 			velocity.Z = Mathf.MoveToward(Velocity.Z, 0, Speed);
 		}
 
-		if(Input.IsActionJustPressed("save"))
-			_saveGameTest.SavePlayerDataJson();
+        if (Input.IsActionJustPressed("space"))
+        {
+            Vector3 position = Position;
+            position.X += 10;
+            Position = position;
+        }
+
+		if (Input.IsActionJustPressed("save"))
+        {
+            SaveGame.Instance.Data.Position = [Position.X, Position.Y, Position.Z];
+            SaveGame.Instance.SavePlayerDataJson();
+        }
+
 		if (Input.IsActionJustPressed("load"))
-		{
-			_saveGameTest.LoadPlayerPosition();
-			_saveGameTest.LoadJsonFile();
-		}
+        {
+            SaveGame.Instance.LoadPlayerData();
+            Position = new Vector3(SaveGame.Instance.Data.Position[0], SaveGame.Instance.Data.Position[1], SaveGame.Instance.Data.Position[2]);
+        }
 
 		Velocity = velocity;
 		MoveAndSlide();
