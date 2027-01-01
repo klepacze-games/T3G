@@ -14,19 +14,19 @@ namespace T3G.Common.Components.Resources;
 [GlobalClass, Icon("res://addons/at-icons/node3d/brick_wall.svg"), Tool]
 public partial class BuildingResource : Resource
 {
-    /// <summary>
-    /// Gets contains visible name of building.
-    /// </summary>
-    [ExportGroup("Building")]
-    [Export] public string DisplayName { get; private set; } = "Building Visible Name";
+	/// <summary>
+	/// Gets contains visible name of building.
+	/// </summary>
+	[ExportGroup("Building")]
+	[Export] public string DisplayName { get; private set; } = "Building Visible Name";
 
-    /// <summary>
-    /// Gets contains a description of building.
-    /// </summary>
-    [Export] public string Description { get; private set; } = "Building Description";
+	/// <summary>
+	/// Gets contains a description of building.
+	/// </summary>
+	[Export] public string Description { get; private set; } = "Building Description";
 
-    /// <summary>
-    /// Gets contains a base cost of placing down this tower.
-    /// </summary>
-    [Export] public uint Cost { get; private set; } = 1;
+	/// <summary>
+	/// Gets contains a base cost of placing down this tower.
+	/// </summary>
+	[Export] public uint Cost { get; private set; } = 1;
 }

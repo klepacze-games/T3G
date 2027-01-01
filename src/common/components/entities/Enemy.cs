@@ -15,8 +15,8 @@ namespace T3G.Common.Components.Entities;
 [GlobalClass, Icon("res://addons/at-icons/node3d/armor_helmet.svg"), Tool]
 public partial class Enemy : Entity
 {
-    /// <summary>
-    /// Gets data about enemy.
-    /// </summary>
-    [Export] public EnemyResource? EnemyResource { get; private set; }
+	/// <summary>
+	/// Gets data about enemy.
+	/// </summary>
+	[Export] public EnemyResource? EnemyResource { get; private set; }
 }
