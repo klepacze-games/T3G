@@ -15,8 +15,8 @@ namespace T3G.Common.Components.Entities;
 [GlobalClass, Tool, Icon("res://addons/at-icons/node3d/fingerprint.svg")]
 public partial class Building : Entity
 {
-    /// <summary>
-    /// Gets data about building.
-    /// </summary>
-    [Export] public BuildingResource? BuildingData { get; private set; }
+	/// <summary>
+	/// Gets data about building.
+	/// </summary>
+	[Export] public BuildingResource? BuildingData { get; private set; }
 }

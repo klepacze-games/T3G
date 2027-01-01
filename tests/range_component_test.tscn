@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/common/components/entities/Enemy.cs" id="1_enemy_script"]
+[ext_resource type="PackedScene" path="res://src/common/components/modules/range_component.tscn" id="2_range_component"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_test_target"]
+size = Vector3(1, 1, 1)
+
+[node name="RangeComponentTestFixture" type="Node3D"]
+
+[node name="Detector" type="Node3D" parent="." groups=["test_detector"]]
+script = ExtResource("1_enemy_script")
+
+[node name="RangeComponent" parent="Detector" instance=ExtResource("2_range_component")]
+
+[node name="BodyTarget" type="Node3D" parent="." groups=["enemies"]]
+position = Vector3(8, 0, 0)
+script = ExtResource("1_enemy_script")
+
+[node name="Body" type="CharacterBody3D" parent="BodyTarget"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BodyShape" type="CollisionShape3D" parent="BodyTarget/Body"]
+shape = SubResource("BoxShape3D_test_target")
+
+[node name="AreaTarget" type="Node3D" parent="." groups=["enemies"]]
+position = Vector3(8, 0, 0)
+script = ExtResource("1_enemy_script")
+
+[node name="DetectionVolume" type="Area3D" parent="AreaTarget"]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+monitorable = true
+
+[node name="AreaShape" type="CollisionShape3D" parent="AreaTarget/DetectionVolume"]
+shape = SubResource("BoxShape3D_test_target")
+
+[node name="MultiColliderTarget" type="Node3D" parent="." groups=["enemies"]]
+position = Vector3(8, 0, 0)
+script = ExtResource("1_enemy_script")
+
+[node name="BodyCollider" type="CharacterBody3D" parent="MultiColliderTarget"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BodyColliderShape" type="CollisionShape3D" parent="MultiColliderTarget/BodyCollider"]
+shape = SubResource("BoxShape3D_test_target")
+
+[node name="AreaCollider" type="Area3D" parent="MultiColliderTarget"]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+monitorable = true
+
+[node name="AreaColliderShape" type="CollisionShape3D" parent="MultiColliderTarget/AreaCollider"]
+shape = SubResource("BoxShape3D_test_target")

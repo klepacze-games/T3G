@@ -18,117 +18,117 @@ namespace T3G.Common.Components.Modules;
 [GlobalClass, Icon("res://addons/at-icons/node3d/heart.svg")]
 public partial class HealthComponent : BaseComponent
 {
-    /// <summary>
-    /// Emits whenever object health level changed.
-    /// </summary>
-    [Signal]
-    public delegate void HealthChangedEventHandler(double newHealth, double maxHealth);
+	/// <summary>
+	/// Emits whenever object health level changed.
+	/// </summary>
+	[Signal]
+	public delegate void HealthChangedEventHandler(double newHealth, double maxHealth);
 
-    /// <summary>
-    /// Emits when object health is below zero.
-    /// </summary>
-    [Signal]
-    public delegate void DiedEventHandler();
+	/// <summary>
+	/// Emits when object health is below zero.
+	/// </summary>
+	[Signal]
+	public delegate void DiedEventHandler();
 
-    /// <summary>
-    /// Gets or sets health data.
-    /// </summary>
-    [Export]
-    private HealthComponentResource? HealthData
-    {
-        get
-        {
-            return _healthData;
-        }
+	/// <summary>
+	/// Gets or sets health data.
+	/// </summary>
+	[Export]
+	private HealthComponentResource? HealthData
+	{
+		get
+		{
+			return _healthData;
+		}
 
-        set
-        {
-            _healthData = value;
-            UpdateConfigurationWarnings();
-        }
-    }
+		set
+		{
+			_healthData = value;
+			UpdateConfigurationWarnings();
+		}
+	}
 
-    private double _currentHealth;
-    private double _maxHealth;
-    private HealthComponentResource? _healthData;
+	private double _currentHealth;
+	private double _maxHealth;
+	private HealthComponentResource? _healthData;
 
-    /// <summary>
-    /// Gets or sets object max health value. When Max health changed, scale current health up or down.
-    /// </summary>
-    public double MaxHealth
-    {
-        get
-        {
-            return _maxHealth;
-        }
+	/// <summary>
+	/// Gets or sets object max health value. When Max health changed, scale current health up or down.
+	/// </summary>
+	public double MaxHealth
+	{
+		get
+		{
+			return _maxHealth;
+		}
 
-        set
-        {
-            double oldMax = _maxHealth;
-            _maxHealth = Mathf.Max(value, 1);
-            CurrentHealth = CurrentHealth / oldMax * value;
-            EmitSignalHealthChanged(CurrentHealth, value);
-        }
-    }
+		set
+		{
+			double oldMax = _maxHealth;
+			_maxHealth = Mathf.Max(value, 1);
+			CurrentHealth = CurrentHealth / oldMax * value;
+			EmitSignalHealthChanged(CurrentHealth, value);
+		}
+	}
 
-    /// <summary>
-    /// Gets or sets object current health value.
-    /// </summary>
-    public double CurrentHealth
-    {
-        get
-        {
-            return _currentHealth;
-        }
+	/// <summary>
+	/// Gets or sets object current health value.
+	/// </summary>
+	public double CurrentHealth
+	{
+		get
+		{
+			return _currentHealth;
+		}
 
-        set
-        {
-            _currentHealth = Math.Clamp(value, 0, _maxHealth);
-            EmitSignalHealthChanged(_currentHealth, _maxHealth);
-            if (_currentHealth == 0) EmitSignalDied();
-        }
-    }
+		set
+		{
+			_currentHealth = Math.Clamp(value, 0, _maxHealth);
+			EmitSignalHealthChanged(_currentHealth, _maxHealth);
+			if (_currentHealth == 0) EmitSignalDied();
+		}
+	}
 
-    /// <summary>
-    /// Gets current health percentage in range 0.0 to 1.0.
-    /// </summary>
-    public double HealthLevel => CurrentHealth / MaxHealth;
+	/// <summary>
+	/// Gets current health percentage in range 0.0 to 1.0.
+	/// </summary>
+	public double HealthLevel => CurrentHealth / MaxHealth;
 
-    /// <summary>
-    /// Gets a value indicating whether object is fully healed.
-    /// </summary>
-    public bool IsHealthFull => CurrentHealth >= MaxHealth;
+	/// <summary>
+	/// Gets a value indicating whether object is fully healed.
+	/// </summary>
+	public bool IsHealthFull => CurrentHealth >= MaxHealth;
 
-    /// <summary>
-    /// Gets a value indicating whether object is dead.
-    /// </summary>
-    public bool IsDead => CurrentHealth == 0;
+	/// <summary>
+	/// Gets a value indicating whether object is dead.
+	/// </summary>
+	public bool IsDead => CurrentHealth == 0;
 
-    /// <inheritdoc/>
-    public override string[] _GetConfigurationWarnings()
-    {
-        List<string> warnings = [];
+	/// <inheritdoc/>
+	public override string[] _GetConfigurationWarnings()
+	{
+		List<string> warnings = [];
 
-        if (HealthData is null) warnings.Add("Cannot initialize health data! Add HealthData to component using inspector.");
+		if (HealthData is null) warnings.Add("Cannot initialize health data! Add HealthData to component using inspector.");
 
-        return [.. warnings, .. base._GetConfigurationWarnings()];
-    }
+		return [.. warnings, .. base._GetConfigurationWarnings()];
+	}
 
-    /// <inheritdoc/>
-    public override void _Ready() => Initialize();
+	/// <inheritdoc/>
+	public override void _Ready() => Initialize();
 
-    /// <summary>
-    /// Initialize health component parameters.
-    /// </summary>
-    public void Initialize()
-    {
-        if (HealthData is null) return;
-        _currentHealth = HealthData.CurrentHealth;
-        MaxHealth = HealthData.MaxHealth;
-    }
+	/// <summary>
+	/// Initialize health component parameters.
+	/// </summary>
+	public void Initialize()
+	{
+		if (HealthData is null) return;
+		_currentHealth = HealthData.CurrentHealth;
+		MaxHealth = HealthData.MaxHealth;
+	}
 
-    /// <summary>
-    /// Restore object's health by given amount to <see cref="_maxHealth">MaxHealth</see> value.
+	/// <summary>
+	/// Restore object's health by given amount to <see cref="_maxHealth">MaxHealth</see> value.
     /// </summary>
     /// <param name="hpToHeal">Health amount to restore.</param>
     public void Heal(double hpToHeal)
