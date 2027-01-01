@@ -15,8 +15,8 @@ namespace T3G.Common.Components.Entities;
 [GlobalClass, Icon("res://addons/at-icons/node3d/armor_helmet.svg"), Tool]
 public partial class Hero : Entity
 {
-	/// <summary>
-	/// Gets data about hero.
-	/// </summary>
-	[Export] public HeroResource? HeroData { get; private set; }
+    /// <summary>
+    /// Gets data about hero.
+    /// </summary>
+    [Export] public HeroResource? HeroData { get; private set; }
 }
