@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bh8f5k6t4im26"]
+
+[ext_resource type="Script" uid="uid://ccfirx5deugfc" path="res://src/player/PlayerMovement.cs" id="1_tehm3"]
+
+[node name="Player" type="Node3D" unique_id=518213530 node_paths=PackedStringArray("_camera")]
+script = ExtResource("1_tehm3")
+_camera = NodePath("PlayerCamera")
+
+[node name="PlayerCamera" type="Camera3D" parent="." unique_id=68254100]
